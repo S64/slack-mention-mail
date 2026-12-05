@@ -68,8 +68,8 @@ describe("sendEmail", () => {
     const send = vi.fn(async () => ({ messageId: "message-id" }));
     const config = parseConfig(
       createEnv({
-        EMAIL_FROM: "slack@example.com",
-        EMAIL_TO: "one@example.net,two@example.net",
+        EMAIL_FROM: "slack@example.test",
+        EMAIL_TO: "one@example.test,two@example.test",
         EMAIL: { send },
       }),
     );
@@ -78,8 +78,8 @@ describe("sendEmail", () => {
 
     expect(result).toEqual({ messageId: "message-id" });
     expect(send).toHaveBeenCalledWith({
-      from: "slack@example.com",
-      to: ["one@example.net", "two@example.net"],
+      from: "slack@example.test",
+      to: ["one@example.test", "two@example.test"],
       subject: "[Slack] app_mention C00000001",
       text: expect.stringContaining("hello"),
     });

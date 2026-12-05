@@ -11,8 +11,8 @@ export function createEnv(overrides: Partial<Env> = {}): Env {
     ALLOWED_CHANNEL_IDS: "*",
     ALLOWED_USER_IDS: "*",
     ALLOWED_BOT_IDS: "*",
-    EMAIL_FROM: "slack@example.com",
-    EMAIL_TO: "recipient@example.net",
+    EMAIL_FROM: "slack@example.test",
+    EMAIL_TO: "recipient@example.test",
     EMAIL_SUBJECT_TEMPLATE: "[Slack] {{trigger}} {{channelId}}",
     EMAIL_BODY_TEMPLATE:
       "Trigger: {{trigger}}\nSender type: {{senderType}}\nTeam: {{teamId}}\nChannel: {{channelId}}\nTimestamp: {{ts}}\n{{#userId}}User: {{userId}}\n{{/userId}}{{#botId}}Bot: {{botId}}\n{{/botId}}{{#threadTs}}Thread: {{threadTs}}\n{{/threadTs}}Event ID: {{eventId}}\nMessage key: {{messageKey}}\n\n{{text}}{{#truncated}}\n\n[truncated to 16000 characters]{{/truncated}}",

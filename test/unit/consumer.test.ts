@@ -41,8 +41,8 @@ describe("consumeBatch", () => {
     await consumeBatch(batch, config);
 
     expect(send).toHaveBeenCalledWith({
-      from: "slack@example.com",
-      to: ["recipient@example.net"],
+      from: "slack@example.test",
+      to: ["recipient@example.test"],
       subject: "[Slack] app_mention C00000001",
       text: expect.stringContaining("hello"),
     });

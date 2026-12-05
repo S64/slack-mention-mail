@@ -12,6 +12,7 @@ oauth_config:
       - app_mentions:read
 settings:
   event_subscriptions:
+    request_url: https://replace-with-your-worker-url.test/slack/events
     bot_events:
       - app_mention
   interactivity:

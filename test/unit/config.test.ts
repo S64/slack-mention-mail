@@ -32,8 +32,8 @@ describe("parseConfig", () => {
     expect(config.allowedChannelIds).toEqual({ kind: "all" });
     expect(config.allowedUserIds).toEqual({ kind: "all" });
     expect(config.allowedBotIds).toEqual({ kind: "all" });
-    expect(config.emailFrom).toBe("slack@example.com");
-    expect(config.emailTo).toEqual(["recipient@example.net"]);
+    expect(config.emailFrom).toBe("slack@example.test");
+    expect(config.emailTo).toEqual(["recipient@example.test"]);
     expect(config.emailSubjectTemplate).toBe("[Slack] {{trigger}} {{channelId}}");
     expect(config.emailBodyTemplate).toContain("{{text}}");
   });
@@ -148,11 +148,11 @@ describe("parseConfig", () => {
 
   it("不正な送信元・送信先メールアドレスを拒否する", () => {
     expect(() => parseConfig(createEnv({ EMAIL_FROM: "not-an-email" }))).toThrow(/EMAIL_FROM/);
-    expect(() => parseConfig(createEnv({ EMAIL_TO: "recipient@example.net,not-an-email" }))).toThrow(/EMAIL_TO/);
+    expect(() => parseConfig(createEnv({ EMAIL_TO: "recipient@example.test,not-an-email" }))).toThrow(/EMAIL_TO/);
   });
 
   it("送信先が50件なら受理する", () => {
-    const recipients = Array.from({ length: 50 }, (_, index) => `user${index}@example.net`).join(",");
+    const recipients = Array.from({ length: 50 }, (_, index) => `user${index}@example.test`).join(",");
 
     const config = parseConfig(createEnv({ EMAIL_TO: recipients }));
 
@@ -160,7 +160,7 @@ describe("parseConfig", () => {
   });
 
   it("送信先が51件以上なら ConfigError を投げる", () => {
-    const recipients = Array.from({ length: 51 }, (_, index) => `user${index}@example.net`).join(",");
+    const recipients = Array.from({ length: 51 }, (_, index) => `user${index}@example.test`).join(",");
 
     expect(() => parseConfig(createEnv({ EMAIL_TO: recipients }))).toThrow(/at most 50/);
   });

@@ -72,8 +72,8 @@ describe("Worker entrypoint", () => {
 
     expect(emails).toHaveLength(1);
     expect(emails[0]).toMatchObject({
-      from: "slack@example.com",
-      to: ["recipient@example.net"],
+      from: "slack@example.test",
+      to: ["recipient@example.test"],
       subject: "[Slack] app_mention C00000001",
     });
     expect(message.ack).toHaveBeenCalledOnce();
