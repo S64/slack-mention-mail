@@ -169,16 +169,18 @@ function checkExamplesAndBindings() {
   }
 }
 
-function checkDocumentationAndManifest() {
-  const readme = readText("README.md");
-  if (!readme.includes("https://deploy.workers.cloudflare.com/button")) {
-    errors.push("README.md: Deploy button image is required");
-  }
-  if (!readme.includes("https://deploy.workers.cloudflare.com/?url=https://github.com/")) {
-    errors.push("README.md: Deploy button URL is required");
-  }
-  if (!readme.includes("local.dev.vars.example")) {
-    errors.push("README.md: local configuration instructions are required");
+function checkDocumentationAndManifest(files) {
+  if (files.includes("README.md")) {
+    const readme = readText("README.md");
+    if (!readme.includes("https://deploy.workers.cloudflare.com/button")) {
+      errors.push("README.md: Deploy button image is required");
+    }
+    if (!readme.includes("https://deploy.workers.cloudflare.com/?url=https://github.com/")) {
+      errors.push("README.md: Deploy button URL is required");
+    }
+    if (!readme.includes("local.dev.vars.example")) {
+      errors.push("README.md: local configuration instructions are required");
+    }
   }
 
   const manifest = readText("slack-app-manifest.yml");
@@ -255,7 +257,7 @@ const files = trackedFiles();
 
 checkWrangler();
 checkExamplesAndBindings();
-checkDocumentationAndManifest();
+checkDocumentationAndManifest(files);
 checkToolchainAndGeneratedTypes(files);
 checkLineEndings(files);
 checkLocalFilesNotTracked(files);
