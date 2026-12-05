@@ -4,6 +4,7 @@ dist/
 .wrangler/
 .opencode/
 .mise/
+.slack/
 tmp/
 pnpm-lock.yaml
 worker-configuration.d.ts

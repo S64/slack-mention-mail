@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const secretKey = "SLACK_SIGNING_SECRET";
@@ -21,6 +22,7 @@ const requiredKeys = [
   "EMAIL_BODY_TEMPLATE",
 ];
 const variableKeys = requiredKeys.filter((key) => key !== secretKey);
+const manifestRequestUrl = "https://replace-with-your-worker-url.test/slack/events";
 const binaryExtensions = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2"]);
 const errors = [];
 
@@ -183,12 +185,22 @@ function checkDocumentationAndManifest(files) {
     }
   }
 
-  const manifest = readText("slack-app-manifest.yml");
-  if (/^\s*request_url\s*:/m.test(manifest)) {
-    errors.push("slack-app-manifest.yml: Request URL must be configured after deployment");
-  }
-  if (!/^\s*-\s*app_mention\s*$/m.test(manifest)) {
-    errors.push("slack-app-manifest.yml: app_mention must remain subscribed");
+  try {
+    const manifest = parse(readText("slack-app-manifest.yml"));
+    if (typeof manifest !== "object" || manifest === null || Array.isArray(manifest)) {
+      errors.push("slack-app-manifest.yml: manifest must be a YAML object");
+    } else {
+      const events = manifest.settings?.event_subscriptions;
+      if (events?.request_url !== manifestRequestUrl) {
+        errors.push(`slack-app-manifest.yml: request_url must be ${manifestRequestUrl}`);
+      }
+      if (!Array.isArray(events?.bot_events) || !events.bot_events.includes("app_mention")) {
+        errors.push("slack-app-manifest.yml: app_mention must remain subscribed");
+      }
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    errors.push(`slack-app-manifest.yml: invalid YAML: ${message}`);
   }
 
   if (/\bSLACK_BOT_TOKEN\b/.test(readText("src/env.ts"))) {

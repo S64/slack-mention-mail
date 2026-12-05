@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "validate:manifest:slack": "node scripts/validate-slack-manifest.mjs",
     "check:distribution": "node scripts/check-distribution.mjs"
   },
   "cloudflare": {
@@ -64,6 +65,7 @@
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.3",
     "@eslint/js": "^10.0.1",
+    "@slack/web-api": "^8.6.0",
     "@types/mustache": "^4.2.6",
     "@types/node": "^26.6.11",
     "@vitest/coverage-istanbul": "^5.1.2",
@@ -74,7 +76,8 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.0",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "mustache": "^4.2.0",
