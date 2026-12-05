@@ -1,0 +1,84 @@
+{
+  "name": "slack-mention-mail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types --strict-vars=false && tsc --noEmit",
+    "generate-types": "wrangler types --strict-vars=false",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:distribution": "node scripts/check-distribution.mjs"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SLACK_SIGNING_SECRET": {
+        "description": "Slack アプリの Basic Information > App Credentials にある Signing Secret。"
+      },
+      "SLACK_APP_ID": {
+        "description": "Slack アプリの Basic Information > App Credentials にある App ID（A...）。"
+      },
+      "SLACK_TEAM_ID": {
+        "description": "対象 workspace の Team ID（T...）。Bot User OAuth Token を使った auth.test の team_id で確認できます。"
+      },
+      "SLACK_BOT_ID": {
+        "description": "自分自身の Bot ID（B...）。Bot User OAuth Token を使った auth.test の bot_id で確認できます。"
+      },
+      "SLACK_BOT_USER_ID": {
+        "description": "自分自身の Bot User ID（U... または W...）。Bot User OAuth Token を使った auth.test の user_id で確認できます。"
+      },
+      "ENABLED_TRIGGERS": {
+        "description": "app_mention、dm、public_channel_message、private_channel_message をカンマ区切りで指定します。"
+      },
+      "ALLOWED_CHANNEL_IDS": {
+        "description": "*、none、または channel ID のカンマ区切り。channel 系 trigger を使う場合は * または ID を指定します。ID は C... または G... 形式。"
+      },
+      "ALLOWED_USER_IDS": {
+        "description": "*、none、または人間の user ID のカンマ区切り。人間の投稿にだけ適用されます。ID は U... または W... 形式。"
+      },
+      "ALLOWED_BOT_IDS": {
+        "description": "*、none、またはほかの Bot の bot ID のカンマ区切り。自分自身の Bot は常に除外されます。ID は B... 形式。"
+      },
+      "EMAIL_FROM": {
+        "description": "Cloudflare Email Sending で onboard 済みドメインの送信元メールアドレス。"
+      },
+      "EMAIL_TO": {
+        "description": "検証済みの送信先メールアドレス。複数の場合はカンマ区切りで、50件まで。"
+      },
+      "EMAIL_SUBJECT_TEMPLATE": {
+        "description": "Mustache 形式の件名テンプレート。改行は使えません。例: [Slack] {{trigger}} {{channelId}}"
+      },
+      "EMAIL_BODY_TEMPLATE": {
+        "description": "Mustache 形式の本文テンプレート。改行は \\n で表せます。{{text}} に Slack 本文が入ります。"
+      }
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@eslint/js": "^10.0.1",
+    "@types/mustache": "^4.2.6",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-istanbul": "^5.1.2",
+    "antislop-ai": "^3.2.32",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "mustache": "^4.2.0",
+    "slack-edge": "^1.3.17",
+    "zod": "^4.6.7"
+  }
+}

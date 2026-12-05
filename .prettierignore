@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+dist/
+.wrangler/
+.opencode/
+.mise/
+tmp/
+pnpm-lock.yaml
+worker-configuration.d.ts

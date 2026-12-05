@@ -1,0 +1,6 @@
+[tools]
+node = "26.14"
+pnpm = "12.26"
+
+[settings]
+npm.package_manager = "pnpm"

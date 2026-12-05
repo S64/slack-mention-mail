@@ -1,0 +1,13 @@
+SLACK_SIGNING_SECRET=local-signing-secret
+SLACK_APP_ID=A01234567
+SLACK_TEAM_ID=T01234567
+SLACK_BOT_ID=B01234567
+SLACK_BOT_USER_ID=U01234567
+ENABLED_TRIGGERS=app_mention
+ALLOWED_CHANNEL_IDS=*
+ALLOWED_USER_IDS=*
+ALLOWED_BOT_IDS=none
+EMAIL_FROM=slack@example.com
+EMAIL_TO=recipient@example.net
+EMAIL_SUBJECT_TEMPLATE=[Slack] {{trigger}} {{channelId}}
+EMAIL_BODY_TEMPLATE="[{{trigger}}] {{channelId}}\n\n{{text}}\n{{#truncated}}[truncated to 16000 characters]{{/truncated}}"

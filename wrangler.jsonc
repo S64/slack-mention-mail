@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slack-mention-mail",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "upload_source_maps": true,
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+  },
+  "secrets": {
+    "required": ["SLACK_SIGNING_SECRET"],
+  },
+  // Empty strings mark required values that the Deploy UI must collect.
+  // Runtime validation rejects them if they remain unset.
+  "vars": {
+    "SLACK_APP_ID": "",
+    "SLACK_TEAM_ID": "",
+    "SLACK_BOT_ID": "",
+    "SLACK_BOT_USER_ID": "",
+    "ENABLED_TRIGGERS": "",
+    "ALLOWED_CHANNEL_IDS": "",
+    "ALLOWED_USER_IDS": "",
+    "ALLOWED_BOT_IDS": "",
+    "EMAIL_FROM": "",
+    "EMAIL_TO": "",
+    "EMAIL_SUBJECT_TEMPLATE": "",
+    "EMAIL_BODY_TEMPLATE": "",
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "NOTIFICATION_QUEUE",
+        "queue": "slack-mention-mail-notifications",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "slack-mention-mail-notifications",
+        "max_batch_size": 1,
+        "max_retries": 3,
+        "dead_letter_queue": "slack-mention-mail-dlq",
+      },
+    ],
+  },
+}

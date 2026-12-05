@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slack-mention-mail-test",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "send_email": [
+    {
+      "name": "EMAIL",
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "NOTIFICATION_QUEUE",
+        "queue": "slack-mention-mail-notifications",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "slack-mention-mail-notifications",
+        "max_batch_size": 1,
+        "max_retries": 3,
+        "dead_letter_queue": "slack-mention-mail-dlq",
+      },
+    ],
+  },
+}
