@@ -419,3 +419,7 @@ worker-configuration.d.ts # 生成された runtime/binding 型（Gitignore）
 .gitattributes            # LF 固定
 .editorconfig             # 文字コード・改行・インデント設定
 ```
+
+## 謝辞
+
+本プロジェクトの初期バージョンは、"Eola"（Muse Spark 1.3で稼働する Muse エージェント）がアイデアと設計の整理を担い、実装は OpenCode v2 を介して、Amazon Ergo 1.0が行いました。両エージェントに感謝します。
