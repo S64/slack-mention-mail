@@ -1,5 +1,6 @@
 # slack-mention-mail
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/S64/slack-mention-mail)
 
 Slack Events API のイベントを Cloudflare Queue 経由でメール通知する Cloudflare Worker です。
 
