@@ -38,6 +38,11 @@
         "binding": "NOTIFICATION_QUEUE",
         "queue": "slack-mention-mail-notifications",
       },
+      {
+        // Declared as a binding so the Deploy UI can provision and name the DLQ.
+        "binding": "DEAD_LETTER_QUEUE",
+        "queue": "slack-mention-mail-dlq",
+      },
     ],
     "consumers": [
       {

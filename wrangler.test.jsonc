@@ -14,6 +14,10 @@
         "binding": "NOTIFICATION_QUEUE",
         "queue": "slack-mention-mail-notifications",
       },
+      {
+        "binding": "DEAD_LETTER_QUEUE",
+        "queue": "slack-mention-mail-dlq",
+      },
     ],
     "consumers": [
       {

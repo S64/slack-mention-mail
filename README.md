@@ -82,7 +82,7 @@ Configuration Token は12時間で期限切れになります。token をリポ�
 2. 案内に従って、自分の GitHub/GitLab アカウントへのリポジトリ複製、Worker 名、resource 名を設定します。
 3. 設定画面で、空になっているすべての variable に値を入力します。
 4. secret の `SLACK_SIGNING_SECRET` に、Slack アプリの Signing Secret を入力します。
-5. Queue と DLQ が自動作成されることを確認してデプロイします。
+5. Queue と DLQ が binding として表示され、自動作成されることを確認してデプロイします。
 6. 完了後、Worker の URL を控えます。
 
 ```text
@@ -90,6 +90,29 @@ https://slack-mention-mail.YOUR-SUBDOMAIN.workers.dev
 ```
 
 Worker 名を変更した場合は、URL の Worker 名も読み替えてください。`YOUR-SUBDOMAIN` は自分の workers.dev サブドメインに置き換えます。
+
+#### Queue / DLQ 名を変更する場合
+
+`DEAD_LETTER_QUEUE` は、Deploy ボタンで DLQ を provisioning するための binding です。Worker のコードからは使用しません。
+
+Deploy ボタンの設定画面で DLQ 名を変更した場合は、生成されたリポジトリの `wrangler.jsonc` で、consumer の `dead_letter_queue` も同じ名前に更新して push してください。Deploy ボタンは producer の queue 名を更新しますが、consumer の `dead_letter_queue` は自動更新しません。
+
+```jsonc
+"queues": {
+  "producers": [
+    { "binding": "NOTIFICATION_QUEUE", "queue": "my-notifications" },
+    { "binding": "DEAD_LETTER_QUEUE", "queue": "my-dlq" }
+  ],
+  "consumers": [
+    {
+      "queue": "my-notifications",
+      "dead_letter_queue": "my-dlq"
+    }
+  ]
+}
+```
+
+同じ Cloudflare アカウントに複数のインスタンスをデプロイする場合は、Queue と DLQ の名前をインスタンスごとに変えてください。
 
 ### 3. Slack の Request URL を設定する
 

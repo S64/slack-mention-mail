@@ -133,9 +133,13 @@ function checkWrangler() {
   }
 
   const producer = config.queues?.producers?.find((binding) => binding.binding === "NOTIFICATION_QUEUE");
+  const deadLetterProducer = config.queues?.producers?.find((binding) => binding.binding === "DEAD_LETTER_QUEUE");
   const consumer = config.queues?.consumers?.find((binding) => binding.queue === "slack-mention-mail-notifications");
   if (producer?.queue !== "slack-mention-mail-notifications") {
     errors.push("wrangler.jsonc: notification queue producer is required");
+  }
+  if (deadLetterProducer?.queue !== "slack-mention-mail-dlq") {
+    errors.push("wrangler.jsonc: DEAD_LETTER_QUEUE producer is required");
   }
   if (consumer?.dead_letter_queue !== "slack-mention-mail-dlq") {
     errors.push("wrangler.jsonc: notification queue DLQ is required");

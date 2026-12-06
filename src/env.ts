@@ -16,6 +16,8 @@ type RuntimeConfig = {
   EMAIL_BODY_TEMPLATE?: string;
   NOTIFICATION_QUEUE?: QueueProducer<Notification>;
   EMAIL?: EmailBinding;
+  // Provisioning-only binding; the Worker does not send to the DLQ directly.
+  DEAD_LETTER_QUEUE?: QueueProducer<unknown>;
 };
 
 export type Env = Omit<Cloudflare.Env, keyof RuntimeConfig> & RuntimeConfig;

@@ -59,6 +59,9 @@
       },
       "EMAIL_BODY_TEMPLATE": {
         "description": "Mustache 形式の本文テンプレート。改行は \\n で表せます。{{text}} に Slack 本文が入ります。"
+      },
+      "DEAD_LETTER_QUEUE": {
+        "description": "配送に失敗したメッセージを保管する DLQ。名前を変更した場合は consumer の dead_letter_queue も同じ名前にしてください。"
       }
     }
   },
