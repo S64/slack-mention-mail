@@ -422,4 +422,4 @@ worker-configuration.d.ts # 生成された runtime/binding 型（Gitignore）
 
 ## 謝辞
 
-本プロジェクトの初期バージョンは、"Eola"（Muse Spark 1.3で稼働する Muse エージェント）がアイデアと設計の整理を担い、実装は OpenCode v2 を介して、Amazon Ergo 1.0が行いました。両エージェントに感謝します。
+本プロジェクトの初期バージョンは、"[Eola](https://s64.jp/eola/)"（[Muse Spark 1.3](https://research.meta.ai/blog/introducing-muse-spark-1-3)で稼働する [Muse エージェント](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)）がアイデアと設計の整理を担い、実装は [OpenCode v2](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) を介して、[Amazon Ergo 1.0](https://www.aboutamazon.com/amazon-ergo)が行いました。両エージェントに感謝します。
